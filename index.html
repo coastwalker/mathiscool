@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Is Cool — 4th Grade Retry Practice</title>
+  <meta name="description" content="Interactive retry practice set for the 6 missed problems from the 4th Grade Math Is Cool Practice Test, complete with progressive hints, instant grading, and step-by-step guides.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to problem set</a>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="currentColor" opacity="0.14"/>
+            <path d="M11 18h14M18 11v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="26" cy="10" r="3" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Math Is Cool · 4th Grade Practice Test</p>
+          <h1>Missed Problems Retry Studio</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="view-toggle" role="group" aria-label="Display mode">
+          <button type="button" class="toggle-btn" id="mode-focus" aria-pressed="true">One at a Time</button>
+          <button type="button" class="toggle-btn" id="mode-all" aria-pressed="false">All 6 Problems</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="open-reset-btn">Start Fresh</button>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <div class="progress-meta">
+        <label for="mastery-progress" class="progress-label">
+          <strong id="mastery-count">0 of 6</strong> problems mastered
+        </label>
+        <span id="mastery-summary" class="progress-sub">Only the 6 problems missed on the test are included</span>
+      </div>
+      <progress id="mastery-progress" class="mastery-progress" value="0" max="6">0 of 6</progress>
+    </div>
+
+    <nav class="problem-nav" aria-label="Problem selector">
+      <ul id="problem-pills" class="pill-list" role="list"></ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-shell" tabindex="-1">
+    <section id="celebration-banner" class="celebration-card" aria-labelledby="celebration-heading" hidden>
+      <div class="celebration-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#dcfce7"/>
+          <path d="M15 24.5l6.2 6.2L34 17.5" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="celebration-copy">
+        <h2 id="celebration-heading">All 6 Problems Mastered!</h2>
+        <p id="celebration-detail">Way to stick with every tough question and turn every miss into a win.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="celebration-reset-btn">Practice Set Again</button>
+    </section>
+
+    <div id="problem-container" class="problem-container"></div>
+
+    <nav id="stepper-nav" class="stepper-nav" aria-label="Previous and next problem">
+      <button type="button" class="btn btn-secondary" id="prev-btn">← Previous</button>
+      <span id="stepper-indicator" class="stepper-indicator">Problem 1 of 6</span>
+      <button type="button" class="btn btn-secondary" id="next-btn">Next →</button>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>4th Grade Math Is Cool — Missed Questions Review (#7, #10, #12, #14, #17, #20). Progress saves automatically on this device.</p>
+  </footer>
+
+  <dialog id="reset-dialog" class="confirm-dialog" closedby="any" aria-labelledby="reset-dialog-title">
+    <form method="dialog" class="dialog-body">
+      <h2 id="reset-dialog-title">Start fresh on all 6 problems?</h2>
+      <p>This will clear your submitted answers, hints opened, and scratchpad notes so you can retry the whole set from scratch.</p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary">Keep Progress</button>
+        <button type="submit" value="confirm" class="btn btn-danger">Yes, Reset All</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
